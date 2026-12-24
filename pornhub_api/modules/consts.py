@@ -97,19 +97,17 @@ def _extract_video_blocks(blocks: list, base_url: str = "https://www.pornhub.com
         match = re.search(r"viewkey=([^&#]+)", url)
         video_id = match.group(1) if match else None
 
+        img_tag = block.css_first("img")
         title = ""
         title_link = block.css_first("span.title a")
         if title_link:
             title = title_link.attributes.get("title") or title_link.text(strip=True)
-        if not title:
-            img_tag = block.css_first("img")
-            if img_tag:
-                title = img_tag.attributes.get("alt", "")
+        if not title and img_tag:
+            title = img_tag.attributes.get("alt", "")
 
         duration_var = block.css_first("var.duration")
         duration = duration_var.text(strip=True) if duration_var else None
 
-        img_tag = block.css_first("img")
         thumbnail = None
         if img_tag:
             thumbnail = (
@@ -146,6 +144,10 @@ def _extract_video_blocks(blocks: list, base_url: str = "https://www.pornhub.com
             "author_link": author_link,
             "author_information": author_information,
         })
+        if author_information:
+            results[-1]["author_name"] = author_information["name"]
+        if img_tag and (preview := img_tag.attributes.get("data-mediabook")):
+            results[-1]["preview_video_url"] = urljoin(base_url, preview)
     return results
 
 

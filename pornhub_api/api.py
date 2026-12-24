@@ -2704,6 +2704,7 @@ class Video(BaseMedia):
     author_thumbnail: str | None = media_field("html")
     author_link: str | None = media_field("html")
     author_information: dict[str, Any] | None = media_field("html")
+    preview_video_url: str | None = None
 
     loader_methods: ClassVar[dict[str, str]] = {
         "api": "_load_api",
@@ -3135,6 +3136,7 @@ class Video(BaseMedia):
     async def author(self) -> Pornstar | Channel | Model | User | None:
         return await self.get_author(load_html=True)
 
+    @download_errors(DownloadFailed)
     async def download(
         self,
         configuration: DownloadConfigHLS | DownloadConfigRAW,

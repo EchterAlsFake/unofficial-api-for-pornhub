@@ -1,3 +1,9 @@
+# 6.1.0 — 2026-12-24
+
+- Read the author name and preview video URL from listing cards when available. Use the image description as a fallback for a missing title.
+- Report preparation errors, transfer failures and explicit `False` results as `DownloadFailed` with the watch URL and original cause. Keep `SourcesUnavailable` distinct when HLS and MP4 recovery runs out of sources. Cancellation and explicit download reports pass through unchanged.
+- Requires `eaf-base-api>=5.1.0`.
+
 # 6.0.3 - 2026-11-27
 
 - Fix channel pagination for most-recent links, preserve supported sort modes and
